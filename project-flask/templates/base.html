@@ -1,24 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- TODO: your project name -->
-  <title>{% block title %}My Project{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-  <!-- Navigation bar: shown on every page -->
-  <nav>
-    <strong>🚀 My Project</strong>
-    <a href="{{ url_for('home') }}">Home</a>
-    <a href="{{ url_for('about') }}">About</a>
-    <!-- TODO: add links to your new pages -->
-  </nav>
+{% extends "base.html" %}
 
-  <main class="card">
-    <!-- Each page puts its own content here -->
-    {% block content %}{% endblock %}
-  </main>
-</body>
-</html>
+{% block title %}Home - My Personal Website{% endblock %}
+
+{% block content %}
+
+<h1>Welcome to My Personal Website!</h1>
+
+<p>Hello! Welcome to my personal website.</p>
+
+<p>
+    I am an engineering student interested in technology,
+    programming, and learning new skills.
+</p>
+
+<h2>About This Website</h2>
+
+<p>
+    This website is created using Python, Flask, HTML, and CSS.
+    It contains information about me and my learning journey.
+</p>
+
+<a href="{{ url_for('about') }}">Learn More About Me</a>
+
+{% endblock %}
