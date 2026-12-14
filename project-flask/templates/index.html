@@ -1,23 +1,29 @@
+{
 {% extends "base.html" %}
 
+{% block title %}Home - My Personal Website{% endblock %}
+
 {% block content %}
-  <!-- TODO: your page title and description -->
-  <h1>🚀 My Project</h1>
-  <p>TODO: say in one sentence what your website does.</p>
 
-  <!-- A form: name="item" is what Flask reads with request.form.get("item") -->
-  <form action="{{ url_for('add') }}" method="post">
-    <input type="text" name="item" placeholder="Type something" required>
-    <button type="submit">Add</button>
-  </form>
+<h1>🚀 Welcome to My Personal Website</h1>
 
-  <!-- Show the list (a Python loop inside HTML) -->
-  <h2>Items ({{ items|length }})</h2>
-  <ul>
-    {% for item in items %}
-      <li>{{ item }}</li>
-    {% else %}
-      <li>Nothing yet. Add something above!</li>
-    {% endfor %}
-  </ul>
+<p>This website introduces me, my interests, and my learning journey.</p>
+
+<h2>My Interests</h2>
+
+<form action="{{ url_for('add') }}" method="post">
+  <input type="text" name="item" placeholder="Enter your interest" required>
+  <button type="submit">Add</button>
+</form>
+
+<h2>My Interests ({{ items|length }})</h2>
+
+<ul>
+  {% for item in items %}
+  <li>{{ item }}</li>
+  {% else %}
+  <li>No interests added yet. Add one above!</li>
+  {% endfor %}
+</ul>
+
 {% endblock %}
